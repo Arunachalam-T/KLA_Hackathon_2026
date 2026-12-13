@@ -1,6 +1,7 @@
 import json
 import math
 from decimal import Decimal
+from calculator import format_min_decimals
 def read_input(filename):
     with open(filename,'r') as file:
         data=json.load(file)
