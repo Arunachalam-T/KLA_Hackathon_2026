@@ -1,14 +1,32 @@
 import math
-def generate_corners(val):
-    x=val[0]
-    y=val[1]
-    wid=val[2]
-    h=val[3]
-    corner=[]
-    corners=[]
+from decimal import Decimal
 
-def no_of_hexagons(rect,side):
-    h_rect=rect[3]
-    w_rect=rect[2]
-    n=(math.ceil(w_rect/(side*(3**0.5)))-0.5)*(math.ceil((2/3)*((h_rect/side)-0.5)))
-    return n
+def format_min_decimals(num):
+    s = f"{num:.15f}".rstrip('0')
+    if '.' in s:
+        decimals = len(s.split('.')[1])
+        if decimals < 6:
+            return "%.6f" % num
+    return s
+
+def no_of_centers(rect, side):
+    x0,y0,w_rect,h_rect=rect
+    dy=side*math.sqrt(3)
+    dx=1.5*side
+    #y_offset=dy/2.0
+    #x_offset=side
+    x_offset=0.0
+    y_offset=0.0
+    n_cols=max(1, math.ceil((2.0/3.0)*(w_rect/side)+(1.0/3.0)))
+    centers=[]
+    for c in range(n_cols):
+        col_shift=0.5*(c%2)
+        n_rows = max(1,math.ceil((h_rect/dy)+(1.0/3.0)-col_shift))
+        xc=x0+x_offset+c*dx
+        for r in range(n_rows):
+            lst=[]
+            yc= y0+y_offset+(r+col_shift)*dy
+            lst.append(format_min_decimals(xc))
+            lst.append(format_min_decimals(yc))
+            centers.append(lst)
+    return centers
