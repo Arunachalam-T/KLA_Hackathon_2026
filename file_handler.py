@@ -1,5 +1,6 @@
 import json
-
+import math
+from decimal import Decimal
 def read_input(filename):
     with open(filename,'r') as file:
         data=json.load(file)
@@ -13,3 +14,5 @@ def write_output(result,filename):
     #print(result)
     with open(filename,'w') as file:
         json.dump(result,file,indent=4)
+print(math.sqrt(3))
+print(Decimal(3).sqrt())
